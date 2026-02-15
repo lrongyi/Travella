@@ -1,3 +1,5 @@
+import { AddressComponent } from "../types/addresscomponent";
+
 interface GeocodeResult {
   country: string;
   formattedAddress: string;
@@ -15,7 +17,7 @@ export async function getCountryFromCoordinates(
   const data = await response.json();
   const result = data.results[0];
   const countryComponent = result.address_components.find(
-    (component: any) => component.types.includes("country")
+    (component: AddressComponent) => component.types.includes("country")
   );
 
   return {

@@ -1,6 +1,6 @@
 import { Pencil } from "lucide-react";
 import { useState } from "react";
-import EditTrip from "../EditTrip";
+import EditTrip from "../tripdetails/EditTrip";
 import type { TripWithDetails } from "../../lib/api";
 
 interface EditTripButtonProps {

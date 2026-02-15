@@ -1,4 +1,4 @@
-import { AddressComponent } from "@/types/addresscomponent";
+import { AddressComponent } from "../types/addresscomponent";
 
 interface GeocodeResult {
   country: string;

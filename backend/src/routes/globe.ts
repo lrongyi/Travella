@@ -2,7 +2,7 @@ import { Router, Request, Response } from "express";
 import { prisma } from "../lib/prisma.js";
 import { requireAuth } from "../middleware/auth.js";
 import { getCountryFromCoordinates } from "../lib/geocode.js";
-import { AuthUser } from "@/types/authuser.js";
+import { AuthUser } from "../types/authuser.js";
 
 const router = Router();
 

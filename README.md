@@ -76,6 +76,18 @@ npx prisma generate       # Generate Prisma client
 
 ### 4. Start both services
 
+**Option A: Using the start script (recommended)**
+```bash
+./start.sh
+```
+This starts both backend (port 3001) and frontend (port 5173) in the background. Logs are saved to `backend.log` and `frontend.log`.
+
+To stop:
+```bash
+./stop.sh
+```
+
+**Option B: Manual start in separate terminals**
 ```bash
 # Terminal 1 – Backend (port 3001)
 cd backend

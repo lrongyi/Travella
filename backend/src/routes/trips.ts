@@ -1,20 +1,21 @@
 import { Router, Request, Response } from "express";
 import { prisma } from "../lib/prisma.js";
 import { requireAuth } from "../middleware/auth.js";
+import { AuthUser } from "@/types/authuser.js";
 
 const router = Router();
 
 // GET /api/trips - Get all trips for the current user
 router.get("/", requireAuth, async (req: Request, res: Response) => {
   try {
-    const user = req.user as any;
+    const userId = (req.user as AuthUser).id;
 
     const trips = await prisma.trip.findMany({
-      where: { userId: user.id },
+      where: { userId: userId },
     });
 
     const sharedTrips = await prisma.contributorsToTrip.findMany({
-      where: { userId: user.id },
+      where: { userId: userId },
       include: { trip: true },
     });
 
@@ -39,7 +40,7 @@ router.get("/", requireAuth, async (req: Request, res: Response) => {
 // GET /api/trips/:tripId - Get a single trip with locations and contributors
 router.get("/:tripId", requireAuth, async (req: Request, res: Response) => {
   try {
-    const user = req.user as any;
+    const user = req.user as AuthUser;
     const tripId = req.params.tripId as string;
 
     const trip = await prisma.trip.findFirst({
@@ -80,7 +81,7 @@ router.get("/:tripId", requireAuth, async (req: Request, res: Response) => {
 // POST /api/trips - Create a new trip
 router.post("/", requireAuth, async (req: Request, res: Response) => {
   try {
-    const user = req.user as any;
+    const user = req.user as AuthUser;
     const { title, description, imageUrl, startDate, endDate, contributors } =
       req.body;
 
@@ -130,7 +131,7 @@ router.post("/", requireAuth, async (req: Request, res: Response) => {
 // PUT /api/trips/:tripId - Edit a trip
 router.put("/:tripId", requireAuth, async (req: Request, res: Response) => {
   try {
-    const user = req.user as any;
+    const user = req.user as AuthUser;
     const tripId = req.params.tripId as string;
     const { title, description, imageUrl, startDate, endDate, contributors } =
       req.body;

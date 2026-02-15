@@ -23,14 +23,13 @@ router.get(
 
 // Get current session/user
 router.get("/session", (req, res) => {
-  if (req.isAuthenticated && req.isAuthenticated()) {
-    const user = req.user as any;
+  if (req.isAuthenticated() && req.user) {
     res.json({
       user: {
-        id: user.id,
-        name: user.name,
-        email: user.email,
-        image: user.image,
+        id: (req.user as { id: string }).id,
+        name: (req.user as { name?: string }).name,
+        email: (req.user as { email?: string }).email,
+        image: (req.user as { image?: string }).image,
       },
     });
   } else {

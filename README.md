@@ -48,11 +48,27 @@ npm install
 cp .env.example .env   # Fill in your values
 ```
 
-### 2. Configure environment variables
+### 2. Set up PostgreSQL database
 
-**`backend/.env`**:
+**Option A: Automated setup (recommended)**
+```bash
+./setup-postgres.sh
 ```
-DATABASE_URL="postgresql://user:password@localhost:5432/travella"
+This will:
+- Install PostgreSQL via Homebrew (if not installed)
+- Create database `travella` and user `travella_user`
+- Update `backend/.env` with the connection string
+- Run Prisma migrations
+
+**Option B: Manual setup**
+
+See [POSTGRES_SETUP.md](./POSTGRES_SETUP.md) for detailed instructions including Docker option.
+
+### 3. Configure environment variables
+
+**`backend/.env`** (auto-configured by setup script):
+```
+DATABASE_URL="postgresql://travella_user:travella_dev_password@localhost:5432/travella?schema=public"
 GOOGLE_CLIENT_ID="your-google-client-id"
 GOOGLE_CLIENT_SECRET="your-google-client-secret"
 GOOGLE_MAPS_API_KEY="your-google-maps-api-key"
@@ -64,14 +80,6 @@ BACKEND_URL="http://localhost:3001"
 **`frontend/.env`**:
 ```
 VITE_GOOGLE_MAPS_API_KEY="your-google-maps-api-key"
-```
-
-### 3. Set up the database
-
-```bash
-cd backend
-npx prisma migrate dev    # Run migrations
-npx prisma generate       # Generate Prisma client
 ```
 
 ### 4. Start both services
